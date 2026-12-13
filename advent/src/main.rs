@@ -31,8 +31,10 @@ struct Cli {
     day: Option<u32>,
     #[arg(short, long, value_parser = clap::value_parser!(u8).range(1..=2), help = "[default: both parts]")]
     part: Option<u8>,
-    #[arg(short, long)]
+    #[arg(short, long, conflicts_with = "input")]
     file: Option<PathBuf>,
+    #[arg(short, long, help = "Puzzle input given inline, e.g. a test example")]
+    input: Option<String>,
 }
 
 fn main() -> Result<()> {
@@ -62,9 +64,10 @@ fn main() -> Result<()> {
         .parse()
         .with_context(|| format!("module {} is not named dayNN", day.name))?;
 
-    let input = match args.file {
-        Some(path) => aoc::input::read_file(&path)?,
-        None => {
+    let input = match (args.input, args.file) {
+        (Some(input), _) => input,
+        (None, Some(path)) => aoc::input::read_file(&path)?,
+        (None, None) => {
             let inputs_dir = Path::new(env!("CARGO_MANIFEST_DIR"))
                 .join("inputs")
                 .join(year.number.to_string());
