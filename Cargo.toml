@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["aoc", "advent"]
+
+[workspace.package]
+authors = ["Edvard All"]
+version = "0.1.0"
+
+[workspace.dependencies]
+aoc = { path = "aoc" }
+anyhow = "1.0.66"
+clap = { version = "4.0.29", features = ["unicode", "derive"] }
+dotenvy = "0.15"
+itertools = "0.15.0"
+numerals = "0.1"
+reqwest = { version = "0.11.13", features = ["blocking", "cookies"] }
+
+[profile.release]
+incremental = true

@@ -1,0 +1,15 @@
+[package]
+name = "advent"
+authors.workspace = true
+version.workspace = true
+edition = "2024"
+description = "CLI that runs Advent of Code solvers."
+
+[dependencies]
+aoc.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+itertools.workspace = true
+
+[lints.rust]
+dead_code = "allow"

@@ -1,0 +1,12 @@
+[package]
+name = "aoc"
+authors.workspace = true
+version.workspace = true
+edition = "2024"
+description = "Shared input fetching and helpers for Advent of Code."
+
+[dependencies]
+anyhow.workspace = true
+dotenvy.workspace = true
+numerals.workspace = true
+reqwest.workspace = true
