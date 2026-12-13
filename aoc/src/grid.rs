@@ -1,3 +1,38 @@
+use std::collections::HashSet;
+
+pub struct Grid {
+    points: HashSet<Point>,
+    height: usize,
+}
+
+impl Grid {
+    pub fn new(input: &str) -> Self {
+        let mut points = HashSet::new();
+        let mut height = 0;
+        for (y, row) in input.lines().enumerate() {
+            for (x, ch) in row.chars().enumerate() {
+                if ch == '#' {
+                    points.insert(Point::new(x as isize, y as isize));
+                }
+            }
+            height = y + 1;
+        }
+        Self { points, height }
+    }
+
+    pub fn points(&self) -> &HashSet<Point> {
+        &self.points
+    }
+
+    pub fn contains_coordinate(&self, x: isize, y: isize) -> bool {
+        self.points.contains(&Point { x, y })
+    }
+
+    pub fn height(&self) -> usize {
+        self.height
+    }
+}
+
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 pub enum Direction {
     North,
